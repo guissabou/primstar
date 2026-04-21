@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie - Sicily Food</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background: white;
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+      color: white;
+      padding: 20px 15px 15px;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+    
+    .gallery-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .gallery-description {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+    }
+    
+    .modal-content img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+      background: rgba(0,0,0,0.5);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease;
+    }
+    
+    .modal-close:hover {
+      background: rgba(0,0,0,0.8);
+    }
+    
+    .filter-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      padding: 10px 20px;
+      background: #f8f7f5;
+      border: 2px solid #c9a961;
+      color: #1a1a1a;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .filter-btn:hover, .filter-btn.active {
+      background: #c9a961;
+      color: white;
+    }
+  </style>
+</head>
+<body class="h-full">
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;">
+      <div style="font-size: 24px; font-weight: 700; letter-spacing: 1px; color: #c9a961;">
+        SICILY FOOD
+      </div>
+      <div style="display: flex; gap: 40px;">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="products.html" class="nav-link">Produits</a>
+        <a href="about.html" class="nav-link">À Propos</a>
+        <a href="actualites.html" class="nav-link">Actualités</a>
+        <a href="prix-recompenses.html" class="nav-link">Prix et Récompenses</a>
+        <a href="galerie.html" class="nav-link">Galerie</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+  
+  <main class="w-full h-full overflow-auto" style="padding-top: 0;">
+    <!-- Hero Section -->
+    <section style="height: 60vh; min-height: 400px; background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%); display: flex; align-items: center; justify-content: center; position: relative;">
+      <div class="hero-content">
+        <h1 class="hero-title" style="font-size: clamp(36px, 6vw, 80px);">Galerie</h1>
+        <p class="hero-description" style="margin-bottom: 0;">Découvrez nos produits à travers nos images</p>
+      </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section style="background: #f8f7f5; padding: 80px 0;">
+      <div style="max-width: 1400px; margin: 0 auto;">
+        <h2 class="section-title">Notre Collection</h2>
+        
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+          <button class="filter-btn active" onclick="filterGallery('all')">Toutes</button>
+          <button class="filter-btn" onclick="filterGallery('produits')">Produits</button>
+          <button class="filter-btn" onclick="filterGallery('entreprise')">Entreprise</button>
+          <button class="filter-btn" onclick="filterGallery('evenements')">Événements</button>
+        </div>
+        
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Image 1 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.22.54.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.22.54.jpeg" alt="Produit Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Produits Premium</div>
+              <div class="gallery-description">Notre sélection de produits de qualité</div>
+            </div>
+          </div>
+          
+          <!-- Image 2 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.22.54(1).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.22.54(1).jpeg" alt="Produits Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Saumon Fumé</div>
+              <div class="gallery-description">Tradition et qualité</div>
+            </div>
+          </div>
+          
+          <!-- Image 3 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.22.55.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.22.55.jpeg" alt="Produits Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Thon Premium</div>
+              <div class="gallery-description">Le meilleur du thon</div>
+            </div>
+          </div>
+          
+          <!-- Image 4 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.22.55(1).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.22.55(1).jpeg" alt="Produits Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Espadon</div>
+              <div class="gallery-description">Saveur exceptionnelle</div>
+            </div>
+          </div>
+          
+          <!-- Image 5 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.22.55(2).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.22.55(2).jpeg" alt="Produits Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Poulpe</div>
+              <div class="gallery-description">Spécialité méditerranéenne</div>
+            </div>
+          </div>
+          
+          <!-- Image 6 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.22.57.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.22.57.jpeg" alt="Produits Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Assortiment</div>
+              <div class="gallery-description">Variété de produits</div>
+            </div>
+          </div>
+          
+          <!-- Image 7 -->
+          <div class="gallery-item" data-category="entreprise" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.22.58.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.22.58.jpeg" alt="Entreprise Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Nos Installations</div>
+              <div class="gallery-description">Modernité et tradition</div>
+            </div>
+          </div>
+          
+          <!-- Image 8 -->
+          <div class="gallery-item" data-category="entreprise" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.22.59.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.22.59.jpeg" alt="Entreprise Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Production</div>
+              <div class="gallery-description">Processus de qualité</div>
+            </div>
+          </div>
+          
+          <!-- Image 9 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.00.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.00.jpeg" alt="Produits Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Présentation</div>
+              <div class="gallery-description">Emballage premium</div>
+            </div>
+          </div>
+          
+          <!-- Image 10 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.00(1).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.00(1).jpeg" alt="Produits Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Qualité</div>
+              <div class="gallery-description">Standards élevés</div>
+            </div>
+          </div>
+          
+          <!-- Image 11 -->
+          <div class="gallery-item" data-category="evenements" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.02.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.02.jpeg" alt="Événement Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Salon 2026</div>
+              <div class="gallery-description">Présence internationale</div>
+            </div>
+          </div>
+          
+          <!-- Image 12 -->
+          <div class="gallery-item" data-category="evenements" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.02(1).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.02(1).jpeg" alt="Événement Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Récompense</div>
+              <div class="gallery-description">Prix d'excellence</div>
+            </div>
+          </div>
+          
+          <!-- Image 13 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.04.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.04.jpeg" alt="Produits Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Innovation</div>
+              <div class="gallery-description">Nouveaux produits</div>
+            </div>
+          </div>
+          
+          <!-- Image 14 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.04(1).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.04(1).jpeg" alt="Produits Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Gammes</div>
+              <div class="gallery-description">Fish&Fine, Artic Blu, Best Fish</div>
+            </div>
+          </div>
+          
+          <!-- Image 15 -->
+          <div class="gallery-item" data-category="entreprise" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.05.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.05.jpeg" alt="Entreprise Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Équipe</div>
+              <div class="gallery-description">Professionnels dévoués</div>
+            </div>
+          </div>
+          
+          <!-- Image 16 -->
+          <div class="gallery-item" data-category="entreprise" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.05(1).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.05(1).jpeg" alt="Entreprise Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Expertise</div>
+              <div class="gallery-description">Savoir-faire traditionnel</div>
+            </div>
+          </div>
+          
+          <!-- Image 17 -->
+          <div class="gallery-item" data-category="entreprise" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.05(2).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.05(2).jpeg" alt="Entreprise Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Laboratoire</div>
+              <div class="gallery-description">Contrôle qualité</div>
+            </div>
+          </div>
+          
+          <!-- Image 18 -->
+          <div class="gallery-item" data-category="entreprise" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.06(2).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.06(2).jpeg" alt="Entreprise Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Certification</div>
+              <div class="gallery-description">Normes européennes</div>
+            </div>
+          </div>
+          
+          <!-- Image 19 -->
+          <div class="gallery-item" data-category="evenements" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.07.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.07.jpeg" alt="Événement Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Lancement</div>
+              <div class="gallery-description">Nouveaux produits</div>
+            </div>
+          </div>
+          
+          <!-- Image 20 -->
+          <div class="gallery-item" data-category="evenements" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.07(3).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.07(3).jpeg" alt="Événement Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Cérémonie</div>
+              <div class="gallery-description">Remise de prix</div>
+            </div>
+          </div>
+          
+          <!-- Image 21 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.08.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.08.jpeg" alt="Produits Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Spécialités</div>
+              <div class="gallery-description">Créations uniques</div>
+            </div>
+          </div>
+          
+          <!-- Image 22 -->
+          <div class="gallery-item" data-category="evenements" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.09.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.09.jpeg" alt="Événement Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Dégustation</div>
+              <div class="gallery-description">Expérience client</div>
+            </div>
+          </div>
+          
+          <!-- Image 23 -->
+          <div class="gallery-item" data-category="evenements" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.09(1).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.09(1).jpeg" alt="Événement Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Partenariat</div>
+              <div class="gallery-description">Collaboration stratégique</div>
+            </div>
+          </div>
+          
+          <!-- Image 24 -->
+          <div class="gallery-item" data-category="produits" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.10(1).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.10(1).jpeg" alt="Produits Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Packaging</div>
+              <div class="gallery-description">Design moderne</div>
+            </div>
+          </div>
+          
+          <!-- Image 25 -->
+          <div class="gallery-item" data-category="evenements" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.11.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.11.jpeg" alt="Événement Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Conférence</div>
+              <div class="gallery-description">Présentation sectorielle</div>
+            </div>
+          </div>
+          
+          <!-- Image 26 -->
+          <div class="gallery-item" data-category="evenements" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.14.jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.14.jpeg" alt="Événement Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Exposition</div>
+              <div class="gallery-description">Stand professionnel</div>
+            </div>
+          </div>
+          
+          <!-- Image 27 -->
+          <div class="gallery-item" data-category="evenements" onclick="openModal('images/WhatsApp Image 2026-04-15 at 18.23.14(1).jpeg')">
+            <img src="images/WhatsApp Image 2026-04-15 at 18.23.14(1).jpeg" alt="Événement Sicily Food">
+            <div class="gallery-overlay">
+              <div class="gallery-title">Réseau</div>
+              <div class="gallery-description">Partenaires internationaux</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+      <div class="modal-content">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img id="modalImage" src="" alt="Image agrandie">
+      </div>
+    </div>
+  </main>
+  
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h4>Marques</h4>
+        <ul>
+          <li><a href="products.html">Fish&Fine</a></li>
+          <li><a href="products.html">Artic Blu</a></li>
+          <li><a href="products.html">Best Fish</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Entreprise</h4>
+        <ul>
+          <li><a href="about.html">À Propos</a></li>
+          <li><a href="about.html">Certifications</a></li>
+          <li><a href="actualites.html">Actualités</a></li>
+          <li><a href="prix-recompenses.html">Prix et Récompenses</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Produits</h4>
+        <ul>
+          <li><a href="products.html">Saumon</a></li>
+          <li><a href="products.html">Thon</a></li>
+          <li><a href="products.html">Espadon</a></li>
+          <li><a href="products.html">Spécialités</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@sicilyf.com">info@sicilyf.com</a></li>
+          <li><a href="#">Politique de Confidentialité</a></li>
+          <li><a href="#">Conditions d'Utilisation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Sicily Food Srl. Tous droits réservés. | Excellence Française dans le Secteur Ittique</p>
+    </div>
+  </footer>
+  
+  <script>
+    function openModal(imageSrc) {
+      const modal = document.getElementById('imageModal');
+      const modalImage = document.getElementById('modalImage');
+      modalImage.src = imageSrc;
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal() {
+      const modal = document.getElementById('imageModal');
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+    
+    function filterGallery(category) {
+      const items = document.querySelectorAll('.gallery-item');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      // Update active button
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      // Filter items
+      items.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+    
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

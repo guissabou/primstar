@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sicily Food - Produits Ittiques Premium</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+</head>
+<body class="h-full overflow-hidden">
+  <!-- Menu Overlay -->
+  <div id="menuOverlay" class="menu-overlay">
+    <div class="menu-content">
+      <button class="menu-close" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="menu-nav">
+        <a href="index.html" class="menu-link">Accueil</a>
+        <a href="products.html" class="menu-link">Produits</a>
+        <a href="about.html" class="menu-link">À Propos</a>
+        <a href="actualites.html" class="menu-link">Actualités</a>
+        <a href="prix-recompenses.html" class="menu-link">Prix et Récompenses</a>
+        <a href="galerie.html" class="menu-link">Galerie</a>
+        <a href="contact.html" class="menu-link">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Left Logo -->
+    <div class="left-logo">
+      <div class="logo">Sicily Food</div>
+    </div>
+
+    <!-- Right Content -->
+    <div class="right-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <button class="hamburger-menu" onclick="toggleMenu()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Carousel Section -->
+      <section class="carousel-section">
+        <!-- Carousel Images -->
+        <div class="carousel-images">
+          <div class="carousel-slide active" data-slide="1">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Saumon premium" class="carousel-image">
+          </div>
+          <div class="carousel-slide" data-slide="2">
+            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Artic Blu" class="carousel-image">
+          </div>
+          <div class="carousel-slide" data-slide="3">
+            <img src="https://images.unsplash.com/photo-1562977916-eb82251df873?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Best Fish" class="carousel-image">
+          </div>
+          <div class="carousel-slide" data-slide="4">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Specialità" class="carousel-image">
+          </div>
+        </div>
+
+        <!-- 4-Part Overlay -->
+        <div class="carousel-overlay">
+          <!-- Part 1 - SICILY FOOD SRL -->
+          <div class="overlay-part overlay-part-1">
+            <div class="vertical-brand">SICILY FOOD SRL</div>
+            <!-- Slide 1 Content -->
+            <div class="slide-content slide-1 active">
+              <div class="brand-header">
+                <div class="brand-logo">Sicily Food</div>
+                <div class="brand-tagline">Nourriture de l'Île Ensoleillée</div>
+              </div>
+              <div class="brand-title">Sicily Food Srl</div>
+              <div class="brand-description">
+                Entreprise de transformation de produits ittiques alimentaires à Agrigente, spécialisée en Saumon, Espadon, Thon et Poulpe
+              </div>
+              <button class="cta-button" onclick="window.location.href='products.html'">
+                Découvrir plus
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Part 2 - FISH&FINE -->
+          <div class="overlay-part overlay-part-2">
+            <div class="vertical-brand">FISH&FINE</div>
+            <!-- Slide 2 Content -->
+            <div class="slide-content slide-2">
+              <div class="brand-title-large">Fish&Fine</div>
+              <div class="brand-description">
+                Marque premium d'excellence pour produits ittiques de haute qualité, sélectionnés avec soin et transformés selon la tradition
+              </div>
+              <button class="cta-button" onclick="window.location.href='products.html'">
+                Découvrir plus
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Part 3 - ARTIC BLU -->
+          <div class="overlay-part overlay-part-3">
+            <div class="vertical-brand">ARTIC BLU</div>
+            <!-- Slide 3 Content -->
+            <div class="slide-content slide-3">
+              <div class="brand-title-large">Artic Blu</div>
+              <div class="brand-description">
+                Marque top quality, luxury, premium, dédiée à une cible élevée qui recherche uniquement le meilleur
+              </div>
+              <button class="cta-button" onclick="window.location.href='products.html'">
+                Découvrir plus
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Part 4 - BEST FISH -->
+          <div class="overlay-part overlay-part-4">
+            <div class="vertical-brand">BEST FISH</div>
+            <!-- Slide 4 Content -->
+            <div class="slide-content slide-4">
+              <div class="brand-logo-large">Best Fish</div>
+              <div class="brand-description">
+                Représente la ligne classique de saumon fumé destinée à la grande distribution
+              </div>
+              <button class="cta-button" onclick="window.location.href='products.html'">
+                Découvrir plus
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Indicators -->
+        <div class="carousel-indicators">
+          <button class="indicator active" onclick="goToSlide(1)"></button>
+          <button class="indicator" onclick="goToSlide(2)"></button>
+          <button class="indicator" onclick="goToSlide(3)"></button>
+          <button class="indicator" onclick="goToSlide(4)"></button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

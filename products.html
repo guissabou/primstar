@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produits - Sicily Food</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+</head>
+<body class="h-full">
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;">
+      <div style="font-size: 24px; font-weight: 700; letter-spacing: 1px; color: #c9a961;">
+        SICILY FOOD
+      </div>
+      <div style="display: flex; gap: 40px;">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="products.html" class="nav-link">Produits</a>
+        <a href="about.html" class="nav-link">À Propos</a>
+        <a href="actualites.html" class="nav-link">Actualités</a>
+        <a href="prix-recompenses.html" class="nav-link">Prix et Récompenses</a>
+        <a href="galerie.html" class="nav-link">Galerie</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+  
+  <main class="w-full h-full overflow-auto" style="padding-top: 0;">
+    <!-- Hero Section -->
+    <section style="height: 60vh; min-height: 400px; background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%); display: flex; align-items: center; justify-content: center; position: relative;">
+      <div class="hero-content">
+        <h1 class="hero-title" style="font-size: clamp(36px, 6vw, 80px);">Nos Produits</h1>
+        <p class="hero-description" style="margin-bottom: 0;">Excellence italienne dans les produits ittiques premium</p>
+      </div>
+    </section>
+    
+    <!-- Products Section -->
+    <section id="products" style="background: #f8f7f5;">
+      <div class="section">
+        <h2 class="section-title">Catégories de Produits</h2>
+        <div class="product-grid">
+          <!-- Fish&Fine -->
+          <div class="product-card fade-in">
+            <div class="product-image">
+              <div style="font-size: 80px;">&#128031;</div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Fish&Fine</h3>
+              <p class="product-description">Notre marque principale représente l'excellence dans le secteur ittique. Produits sélectionnés avec soin, travaillés selon les traditions siciliennes.</p>
+              <span class="product-badge">Marque Principale</span>
+            </div>
+          </div>
+          
+          <!-- Artic Blu -->
+          <div class="product-card fade-in">
+            <div class="product-image" style="background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);">
+              <div style="font-size: 80px;">&#10052;&#65039;</div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Artic Blu</h3>
+              <p class="product-description">La ligne premium luxe pour clientèle exigeante. Saumon sauvage, crevettes et spécialités rares sélectionnées auprès de fournisseurs exclusifs.</p>
+              <span class="product-badge" style="background: #4a90e2;">Premium Luxe</span>
+            </div>
+          </div>
+          
+          <!-- Best Fish -->
+          <div class="product-card fade-in">
+            <div class="product-image" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+              <div style="font-size: 80px;">&#128191;</div>
+            </div>
+            <div class="product-info">
+              <h3>Traçabilité Complète</h3>
+              <p>Système de traçabilité de la pêche au consommateur final. Code QR sur chaque emballage. Qualité garantie avec prix compétitifs, idéale pour supermarchés et retailers internationaux.</p>
+              <span class="product-badge" style="background: #e67e22;">Grande Distribution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Products Details -->
+    <section style="background: white; padding: 120px 40px;">
+      <div style="max-width: 1400px; margin: 0 auto;">
+        <h2 class="section-title">Qualité et Traçabilité</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+          <div style="padding: 30px; background: #f8f7f5; border-radius: 8px;">
+            <div style="font-size: 48px; margin-bottom: 20px;">&#128031;</div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text-dark); margin-bottom: 12px;">Saumon</h3>
+            <p style="color: var(--text-light); line-height: 1.6; font-size: 14px;">Saumon fumé de Norvège, saumon écossais et saumon sauvage de l'Atlantique. Disponible en tranches, filets et portions.</p>
+          </div>
+          <div style="padding: 30px; background: #f8f7f5; border-radius: 8px;">
+            <div style="font-size: 48px; margin-bottom: 20px;">&#128013;</div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text-dark); margin-bottom: 12px;">Poulpe</h3>
+            <p style="color: var(--text-light); line-height: 1.6; font-size: 14px;">Poulpe frais et surgelé de l'Atlantique et de la Méditerranée. Conservation optimale pour maintenir la qualité et les nutriments.</p>
+          </div>
+          <div style="padding: 30px; background: #f8f7f5; border-radius: 8px;">
+            <div style="font-size: 48px; margin-bottom: 20px;">&#128191;</div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text-dark); margin-bottom: 12px;">Thon</h3>
+            <p style="color: var(--text-light); line-height: 1.6; font-size: 14px;">Thon rouge, thon albacore et thon blanc. Frais, surgelé et en conserve selon les saisons.</p>
+          </div>
+          <div style="padding: 30px; background: #f8f7f5; border-radius: 8px;">
+            <div style="font-size: 48px; margin-bottom: 20px;">&#9889;</div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text-dark); margin-bottom: 12px;">Espadon</h3>
+            <p style="color: var(--text-light); line-height: 1.6; font-size: 14px;">Espadon premium pour le marché européen. Filets sans peau et sans os, parfait pour la transformation industrielle.</p>
+          </div>
+          <div style="padding: 30px; background: #f8f7f5; border-radius: 8px;">
+            <div style="font-size: 48px; margin-bottom: 20px;">&#129408;</div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text-dark); margin-bottom: 12px;">Gamberi</h3>
+            <p style="color: var(--text-light); line-height: 1.6; font-size: 14px;">Gambas rouges et nordiques en différentes tailles et présentations. Congelés dans une atmosphère contrôlée.</p>
+          </div>
+          <div style="padding: 30px; background: #f8f7f5; border-radius: 8px;">
+            <div style="font-size: 48px; margin-bottom: 20px;">&#10024;</div>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text-dark); margin-bottom: 12px;">Spécialités</h3>
+            <p style="color: var(--text-light); line-height: 1.6; font-size: 14px;">Poulpe, seiches, crevettes et autres fruits de mer. Produits transformés et prêts à l'emploi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h4>Marques</h4>
+        <ul>
+          <li><a href="products.html">Fish&Fine</a></li>
+          <li><a href="products.html">Artic Blu</a></li>
+          <li><a href="products.html">Best Fish</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Entreprise</h4>
+        <ul>
+          <li><a href="about.html">À Propos</a></li>
+          <li><a href="about.html">Certifications</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Produits</h4>
+        <ul>
+          <li><a href="products.html">Saumon</a></li>
+          <li><a href="products.html">Thon</a></li>
+          <li><a href="products.html">Espadon</a></li>
+          <li><a href="products.html">Spécialités</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@sicilyf.com">info@sicilyf.com</a></li>
+          <li><a href="#">Politique de Confidentialité</a></li>
+          <li><a href="#">Conditions d'Utilisation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Sicily Food Srl. Tous droits réservés. | Excellence Française dans le Secteur Ittique</p>
+    </div>
+  </footer>
+  
+  <script src="scripts.js"></script>
+</body>
+</html>
